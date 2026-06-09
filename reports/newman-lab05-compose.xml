@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="FIT4110 Lab05 IoT Compose" tests="8" time="0.037">
+  <testsuite name="Health check" id="9a7a35ea-1228-40e3-a3c2-11ebdf54c68f" timestamp="2026-06-09T01:42:31.838Z" tests="3" failures="0" errors="0" time="0.015">
+    <testcase name="status is 200" time="0.015" classname="HealthCheck"/>
+    <testcase name="status field is ok" time="0.015" classname="HealthCheck"/>
+    <testcase name="service and version present" time="0.015" classname="HealthCheck"/>
+  </testsuite>
+  <testsuite name="Create reading - missing token (401)" id="9732c6fe-967d-4620-8184-99cde16f25a8" timestamp="2026-06-09T01:42:31.838Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="status is 401" time="0.004" classname="CreateReadingMissingToken401"/>
+    <testcase name="problem+json title Unauthorized" time="0.004" classname="CreateReadingMissingToken401"/>
+  </testsuite>
+  <testsuite name="Create reading - valid (201)" id="7d743405-1ab9-4f2d-b9c7-e700cca57240" timestamp="2026-06-09T01:42:31.838Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="status is 201" time="0.004" classname="CreateReadingValid201"/>
+    <testcase name="accepted is true" time="0.004" classname="CreateReadingValid201"/>
+    <testcase name="reading_id returned" time="0.004" classname="CreateReadingValid201"/>
+  </testsuite>
+  <testsuite name="Create reading - high temperature boundary warning (201)" id="ce6f4988-9ad8-4ced-9db5-7157f2ed823f" timestamp="2026-06-09T01:42:31.838Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="status is 201" time="0.002" classname="CreateReadingHighTemperatureBoundaryWarning201"/>
+    <testcase name="X-Warning header set to high-temperature" time="0.002" classname="CreateReadingHighTemperatureBoundaryWarning201"/>
+  </testsuite>
+  <testsuite name="Create reading - invalid value out of range (422)" id="5dc7cf93-59d5-4dab-9cff-be7abca90914" timestamp="2026-06-09T01:42:31.838Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="status is 422" time="0.002" classname="CreateReadingInvalidValueOutOfRange422"/>
+    <testcase name="validation error title" time="0.002" classname="CreateReadingInvalidValueOutOfRange422"/>
+  </testsuite>
+  <testsuite name="Get latest readings (200)" id="ae6e5422-b13c-4bec-b7eb-808a41cddfb1" timestamp="2026-06-09T01:42:31.838Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="status is 200" time="0.003" classname="GetLatestReadings200"/>
+    <testcase name="items is an array" time="0.003" classname="GetLatestReadings200"/>
+    <testcase name="items not empty after creating readings" time="0.003" classname="GetLatestReadings200"/>
+  </testsuite>
+  <testsuite name="Get reading by id (200)" id="b4c5efaa-6197-4cb9-90fa-e0c1c72f5cac" timestamp="2026-06-09T01:42:31.838Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="status is 200" time="0.005" classname="GetReadingById200"/>
+    <testcase name="reading_id matches created" time="0.005" classname="GetReadingById200"/>
+  </testsuite>
+  <testsuite name="Get reading by id - not found (404)" id="3c5c9a6a-54df-4107-b2c0-c5da8da7c208" timestamp="2026-06-09T01:42:31.838Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="status is 404" time="0.002" classname="GetReadingByIdNotFound404"/>
+    <testcase name="not found title" time="0.002" classname="GetReadingByIdNotFound404"/>
+  </testsuite>
+</testsuites>
